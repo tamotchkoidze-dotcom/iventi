@@ -326,3 +326,45 @@ a {
     font-size: 14px;
   }
 }
+
+/* Homepage layout: large About panel above a full-width row of three cards. */
+.about {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 15px;
+}
+
+.about-box {
+  min-height: 195px;
+  padding: 22px 24px;
+}
+
+.about-box p {
+  max-width: 1000px;
+}
+
+.about .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.about .grid > .card {
+  min-height: 160px;
+}
+
+@media (max-width: 900px) {
+  .about .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .about .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-box {
+    min-height: 0;
+    padding: 18px;
+  }
+}
