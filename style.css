@@ -368,3 +368,44 @@ a {
     padding: 18px;
   }
 }
+
+/* Keep the homepage hamburger available on desktop and mobile, including when
+   the page-width resize handle is used to preview a narrow layout. */
+.site-header .nav-wrap {
+  position: relative;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+.site-header .menu-toggle {
+  display: block !important;
+  flex: 0 0 44px;
+  margin-left: auto;
+}
+
+.site-header .nav {
+  display: none !important;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  width: min(280px, 90vw);
+  padding: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  border-radius: 10px;
+  background: #351925;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+  transform: none;
+}
+
+.site-header .nav.is-open {
+  display: flex !important;
+}
+
+.site-header .nav a {
+  padding: 10px 12px;
+  font-size: 15px;
+}
