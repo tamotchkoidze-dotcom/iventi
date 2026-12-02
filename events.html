@@ -4,20 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ივენთები | დაუვიწყარი ივენთი!</title>
+  <link href="bootstrap/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="page-scale">
-<header class="site-header">
+<header class="site-header navbar">
   <div class="container nav-wrap">
     <a class="logo" href="index.html">დაუვიწყარი <span>ივენთი!</span></a>
-    <ul class="nav">
-      <li><a href="index.html">ჩვენს შესახებ</a></li>
-      <li><a href="events.html" aria-current="page">ივენთები</a></li>
-      <li><a href="singers.html">მომღერლები</a></li>
-      <li><a href="dancers.html">მოცეკვავეები</a></li>
-      <li><a href="contact.html">კონტაქტი</a></li>
-    </ul>
+    <button class="nav-toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="მენიუს გახსნა">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="nav navbar-nav ms-md-auto">
+        <li><a href="index.html">ჩვენს შესახებ</a></li>
+        <li><a href="events.html" aria-current="page">ივენთები</a></li>
+        <li><a href="registration.html">რეგისტრაცია</a></li>
+        <li><a href="singers.html">მომღერლები</a></li>
+        <li><a href="dancers.html">მოცეკვავეები</a></li>
+        <li><a href="contact.html">კონტაქტი</a></li>
+      </ul>
+    </div>
   </div>
 </header>
 
@@ -45,16 +52,18 @@
 </footer>
   <div class="resize-edge" id="resizeHandle" title="გაწიე მობილურის ზომამდე" aria-label="გვერდის სიგანის შეცვლა"></div>
 </div>
+<script src="bootstrap/bootstrap.bundle.min.js"></script>
 <script>
   (function () {
     var handle = document.getElementById('resizeHandle');
     var page = document.querySelector('.page-scale');
     var dragging = false;
+    page.style.maxWidth = '100%';
 
     function setWidth(clientX) {
       var rect = page.getBoundingClientRect();
       var left = rect.left;
-      var width = Math.min(window.innerWidth - left - 8, Math.max(320, clientX - left));
+      var width = Math.min(window.innerWidth - left - 8, Math.max(240, clientX - left));
       page.style.maxWidth = width + 'px';
     }
 
@@ -82,7 +91,7 @@
     handle.addEventListener('pointercancel', stop);
 
     handle.addEventListener('dblclick', function () {
-      page.style.maxWidth = '320px';
+      page.style.maxWidth = '240px';
     });
   })();
 </script>
