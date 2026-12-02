@@ -1,9 +1,4 @@
 <!DOCTYPE html>
-<button class="menu-toggle" type="button" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="main-navigation">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-    <path d="M3,22V20H21v2H3Zm0-6V14H21v2H3Zm0-6V8H21v2H3ZM3,4V2H21V4H3Z"/>
-  </svg>
-</button>
 <html lang="ka">
 <head>
 <button class="menu-toggle" type="button" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="main-navigation">
@@ -70,9 +65,11 @@
 <div class="page-scale">
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="logo" href="index.html">დაუვიწყარი <span>ივენთი!</span></a>
+    <a class="logo" href="index.html">დაუვიწყარი <svg>ივენთი!<svg></a>
     <button class="menu-toggle" type="button" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="main-navigation">
-      <span></span><span></span><span></span>
+     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+  <path d="M3,22V20H21v2H3Zm0-6V14H21v2H3Zm0-6V8H21v2H3ZM3,4V2H21V4H3Z"/>
+</svg>
     </button>
     <ul class="nav" id="main-navigation">
       <li><a href="index.html" aria-current="page">ჩვენს შესახებ</a></li>
@@ -146,7 +143,6 @@
       if (window.innerWidth > 700) closeMenu();
     });
   })();
-
   (function () {
     var handle = document.getElementById('resizeHandle');
     var page = document.querySelector('.page-scale');
