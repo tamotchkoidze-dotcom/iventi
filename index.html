@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ka">
 <head>
@@ -6,13 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>დაუვიწყარი ივენთი!</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 8px;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block;
+      height: 2px;
+      margin: 4px 0;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform .2s, opacity .2s;
+    }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 700px) {
+      .site-header .nav-wrap { position: relative; }
+      .menu-toggle { display: block; margin-left: auto; }
+      .site-header .nav {
+        display: none;
+        position: absolute;
+        z-index: 20;
+        top: calc(100% + 8px);
+        right: 0;
+        left: auto;
+        width: min(280px, 90vw);
+        padding: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        border-radius: 10px;
+        background: #351925;
+        box-shadow: 0 8px 24px rgba(0,0,0,.24);
+        transform: none;
+      }
+      .site-header .nav.is-open { display: flex; }
+      .site-header .nav a { padding: 10px 12px; font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .menu-toggle span { transition: none; }
+    }
+  </style>
 </head>
 <body>
 <div class="page-scale">
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="logo" href="index.html">დაუვიწყარი <span>ივენთი!</span></a>
-    <ul class="nav">
+    <button class="menu-toggle" type="button" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="main-navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav" id="main-navigation">
       <li><a href="index.html" aria-current="page">ჩვენს შესახებ</a></li>
       <li><a href="events.html">ივენთები</a></li>
       <li><a href="singers.html">მომღერლები</a></li>
@@ -26,7 +78,7 @@
   <section class="hero" id="about">
     <div class="container">
       <h1>საქორწილო და სადღესასწაულო ივენთების მოწყობა</h1>
-      <p>„დაუვიწყარი ივენთი!“ გეხმარებათ თქვენი განსაკუთრებული დღის იდეალურად დაგეგმვასა და ორგანიზებაში — ემოციებით, სტილითა და დეტალებზე ზრუნვით.</p>
+      <p>„დაუვიწყარი ივენთი!“ გეხმარებათ თქვენი განსაკუთრებული დღის იდეალურად დაგეგმვასა და დაუვიწყარ მოგონებად ქცევაში. ჩვენ ვიზრუნებთ ყველა დეტალზე — თქვენ კი ისიამოვნებთ თქვენი დღით.</p>
       <a class="btn pulse" href="events.html">ნახეთ ჩვენი ივენთები</a>
     </div>
   </section>
@@ -35,8 +87,8 @@
     <div class="container about">
       <div class="about-box card">
         <h2>ჩვენს შესახებ</h2>
-        <p>ჩვენ ვართ გუნდი, რომელიც ქმნის უნიკალურ ატმოსფეროს ქორწილებისთვის, დაბადების დღეებისთვის და ნებისმიერ სადღესასწაულო ღონისძიებისთვის. გთავაზობთ სრულ მომსახურებას: კონცეფციიდან გაფორმებამდე.</p>
-        <p>ჩვენი მიზანია, თითოეული ღონისძიება გახდეს თბილი, ლამაზი და მართლაც დაუვიწყარი გამოცდილება თქვენთვის და თქვენი სტუმრებისთვის.</p>
+        <p>ჩვენ ვართ გუნდი, რომელიც ქმნის უნიკალურ ატმოსფეროს ქორწილებისთვის, სადღესასწაულო ღონისძიებებისთვის და სხვა განსაკუთრებული დღეებისთვის. ვზრუნავთ დაგეგმვაზე, გაფორმებასა და ყველა მნიშვნელოვან დეტალზე.</p>
+        <p>ჩვენი მიზანია, თითოეული ღონისძიება გახდეს თბილი, ლამაზი და მართლაც დაუვიწყარი.</p>
       </div>
       <div class="grid">
         <div class="card"><div class="icon">💍</div><h3>ქორწილები</h3><p>რომანტიკული და დახვეწილი გარემო.</p></div>
@@ -58,43 +110,61 @@
 </div>
 <script>
   (function () {
+    var toggle = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('main-navigation');
+    function closeMenu() {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'მენიუს გახსნა');
+      nav.classList.remove('is-open');
+    }
+    toggle.addEventListener('click', function () {
+      var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'მენიუს გახსნა' : 'მენიუს დახურვა');
+      nav.classList.toggle('is-open', !isOpen);
+    });
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMenu();
+    });
+    document.addEventListener('click', function (event) {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 700) closeMenu();
+    });
+  })();
+
+  (function () {
     var handle = document.getElementById('resizeHandle');
     var page = document.querySelector('.page-scale');
     var dragging = false;
-
     function setWidth(clientX) {
       var rect = page.getBoundingClientRect();
-      var left = rect.left;
-      var width = Math.min(window.innerWidth - left - 8, Math.max(320, clientX - left));
+      var width = Math.min(window.innerWidth - rect.left - 8, Math.max(320, clientX - rect.left));
       page.style.maxWidth = width + 'px';
     }
-
-    handle.addEventListener('pointerdown', function (e) {
+    handle.addEventListener('pointerdown', function (event) {
       dragging = true;
-      handle.setPointerCapture(e.pointerId);
+      handle.setPointerCapture(event.pointerId);
       document.body.style.userSelect = 'none';
       document.body.style.cursor = 'ew-resize';
     });
-
-    handle.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      setWidth(e.clientX);
+    handle.addEventListener('pointermove', function (event) {
+      if (dragging) setWidth(event.clientX);
     });
-
-    function stop(e) {
+    function stop(event) {
       if (!dragging) return;
       dragging = false;
       document.body.style.userSelect = '';
       document.body.style.cursor = '';
-      try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      try { handle.releasePointerCapture(event.pointerId); } catch (error) {}
     }
-
     handle.addEventListener('pointerup', stop);
     handle.addEventListener('pointercancel', stop);
-
-    handle.addEventListener('dblclick', function () {
-      page.style.maxWidth = '320px';
-    });
+    handle.addEventListener('dblclick', function () { page.style.maxWidth = '320px'; });
   })();
 </script>
 </body>
